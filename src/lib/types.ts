@@ -83,12 +83,35 @@ export interface LeverBreakdown {
   meterlineDiscountSavings: number;
 }
 
+export interface ModelOptionComparison {
+  modelId: string;
+  modelName: string;
+  provider: ProviderId;
+  qualityTier: 1 | 2 | 3;
+  monthlyCost: number;
+  tradeoff: string;
+}
+
 export interface LineCostResult {
   lineId: string;
+  label: string;
+  currentModelId: string;
   currentMonthlyCost: number;
   optimisedMonthlyCost: number;
   monthlySavings: number;
   recommendedModelId: string;
+  recommendedModelName: string;
   reason: string;
   levers: LeverBreakdown;
+  topOptions: ModelOptionComparison[];
+}
+
+export interface OptimizationReport {
+  currentMonthlySpend: number;
+  optimisedMonthlySpend: number;
+  totalMonthlySavings: number;
+  totalAnnualSavings: number;
+  savingsTier: "high_meterline" | "standard" | "already_efficient";
+  leverTotals: LeverBreakdown;
+  lines: LineCostResult[];
 }
