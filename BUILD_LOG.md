@@ -20,7 +20,7 @@
 **Shipped today:**
 - None (took the day off due to personal schedule; resumed right after midnight on Dec 17).
 **Learned:**
-- Leaving a 1-day buffer requires keeping the remaining 4 days tightly scoped to hit 5+ distinct commit days.
+- Leaving a 1-day buffer requires keeping the remaining days tightly scoped to hit 5+ distinct commit days.
 **Stuck on:**
 - Nothing technical; resuming with pricing research and the deterministic cost engine.
 **Tomorrow:**
@@ -37,6 +37,31 @@
 - Groq's Batch API cannot be stacked with prompt caching, so the engine explicitly disables batch on Groq when prompt caching is active rather than overstating savings.
 - Applying caching on the downgraded model instead of the original flagship model prevents inflated savings numbers that engineers immediately distrust.
 **Stuck on:**
-- Need to schedule 3 real 10–15 minute customer conversations with developers/founders paying for LLM APIs before Day 5.
+- Need to schedule 3 real 10–15 minute customer conversations with developers/founders paying for LLM APIs before submission.
 **Tomorrow:**
-- Build the plain-English LLM intake endpoint (`/api/intake`) with strict Zod validation, IP rate-limiting, a hard $5/day spend cap, and graceful fallback to the manual form.
+- Build the plain-English LLM intake endpoint, UI, DB/email lead capture, and shareable OG report URL.
+
+## Day 4 — 2026-12-18
+**Hours worked:** 0
+**Shipped today:**
+- None (college/schedule commitments; planned a single focused sprint on Day 5 to complete all remaining MVP features).
+**Learned:**
+- Batching UI + backend integration into one cohesive sprint avoids half-wired API routes.
+**Stuck on:**
+- Still need to complete the 3 real customer interviews before final submission.
+**Tomorrow:**
+- Ship plain-English intake (`/api/intake`), abuse protection ($5/day cap + IP rate limit), full results UI + charts, Neon/Resend lead capture, shareable `/r/[id]` + dynamic OG image, and core engineering/business docs.
+
+## Day 5 — 2026-12-19
+**Hours worked:** 4.5
+**Shipped today:**
+- Built `POST /api/intake` with Gemini/OpenAI JSON extraction, Zod schema validation, 8.5s timeout fallback, IP rate limiting, and a hard **$5/day** UTC spend cap (`src/lib/rate-limit.ts`, `src/lib/intake.ts`), plus 4 unit tests in `src/lib/__tests__/intake.test.ts` (14 total tests).
+- Built the full interactive frontend (`src/components/OptimizerApp.tsx`) with `localStorage` persistence, AI-inferred field badges, review-before-calculate gate, lever bar chart, top-3 model comparison table, and honest `<$50/mo` vs `>=$1,000/mo` Meterline CTAs.
+- Built `POST /api/reports` with Neon Postgres (`@neondatabase/serverless`) + local JSON fallback, Resend transactional email, privacy-stripped `/r/[id]` public page, and dynamic `1200x630` Open Graph image (`/r/[id]/opengraph-image.tsx`).
+- Wrote `PROMPTS.md`, `ARCHITECTURE.md`, `GTM.md`, `UNIT_ECONOMICS.md`, `LANDING_COPY.md`, and `METRICS.md`.
+**Learned:**
+- Re-running `evaluateWorkload()` server-side inside `POST /api/reports` guarantees a malicious client can't spoof a fake "$50,000/mo savings" OG card.
+**Stuck on:**
+- Need to deploy to Vercel with Neon + Resend + Gemini keys, run Lighthouse mobile audit, and complete the 3 real customer interviews for `CUSTOMER_CONVERSATIONS.md`.
+**Tomorrow:**
+- Deploy live URL on Vercel, run Lighthouse mobile check, conduct & document the 3 real customer interviews, and write `RETRO.md`.
