@@ -62,6 +62,20 @@
 **Learned:**
 - Re-running `evaluateWorkload()` server-side inside `POST /api/reports` guarantees a malicious client can't spoof a fake "$50,000/mo savings" OG card.
 **Stuck on:**
-- Need to deploy to Vercel with Neon + Resend + Gemini keys, run Lighthouse mobile audit, and complete the 3 real customer interviews for `CUSTOMER_CONVERSATIONS.md`.
+- Need to polish the UI, wire live Neon + Resend + LLM keys, and complete `RETRO.md`.
 **Tomorrow:**
-- Deploy live URL on Vercel, run Lighthouse mobile check, conduct & document the 3 real customer interviews, and write `RETRO.md`.
+- Redesign UI to a classic light editorial aesthetic, provision Neon Postgres, verify end-to-end email/DB/OG flow, and write `RETRO.md`.
+
+## Day 6 — 2026-12-20
+**Hours worked:** 3.0
+**Shipped today:**
+- Redesigned `OptimizerApp.tsx` and `/r/[id]/page.tsx` to a classic editorial light theme (`#FAFAFA` / `#FFFFFF`, `1px` borders, `tabular-nums`, `motion/react` animations, `lucide-react` icons) and added spinners + smooth-scrolling across all action buttons.
+- Provisioned **Neon Postgres** (`divine-hall-32931468`, `production` branch via `neon init` + `neon deploy`), wired **Resend** transactional email + **Groq / Gemini / OpenRouter** intake fallback in `.env.local`, and verified the full E2E flow against the live production build.
+- Fixed Satori `display: "flex"` layout in `/r/[id]/opengraph-image.tsx` so dynamic `1200x630` PNG OG images render cleanly.
+- Wrote `RETRO.md` covering the hardest bug, reversed UI decision, intake prompt evolution, AI tool usage, and self-ratings.
+**Learned:**
+- Satori (`@vercel/og`) requires explicit `display: "flex"` on any `<div>` with multiple children, including mixed text and `{variable}` JSX expressions.
+**Stuck on:**
+- Still need to deploy to Vercel, run Lighthouse mobile audit, complete the 3 real customer interviews (`CUSTOMER_CONVERSATIONS.md`), and capture 3+ screenshots + demo video before the Dec 21 deadline.
+**Tomorrow:**
+- Deploy live URL on Vercel, run Lighthouse mobile, document 3 real customer interviews, add screenshots/video to `README.md`, and submit before 11:59 PM IST.

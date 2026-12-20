@@ -145,10 +145,12 @@ export function parseIntakeResponse(rawText: string): ExtractedWorkloadLine[] {
 export async function extractWorkloadWithLlm(
   userPrompt: string
 ): Promise<{ lines: ExtractedWorkloadLine[]; providerUsed: string }> {
+  const groqKey = process.env.GROQ_API_KEY;
+  const openrouterKey = process.env.OPENROUTER_API_KEY;
   const geminiKey = process.env.GEMINI_API_KEY;
   const openaiKey = process.env.OPENAI_API_KEY;
 
-  if (!geminiKey && !openaiKey) {
+  if (!groqKey && !openrouterKey && !geminiKey && !openaiKey) {
     throw new Error("AI intake is disabled (no server LLM API key configured).");
   }
 
@@ -156,76 +158,152 @@ export async function extractWorkloadWithLlm(
   const timeout = setTimeout(() => controller.abort(), 8_500);
 
   try {
+    if (groqKey) {
+      try {
+        const res = await fetch(
+          "https://api.groq.com/openai/v1/chat/completions",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${groqKey}`,
+            },
+            signal: controller.signal,
+            body: JSON.stringify({
+              model: "llama-3.3-70b-versatile",
+              temperature: 0.1,
+              response_format: { type: "json_object" },
+              messages: [
+                { role: "system", content: INTAKE_SYSTEM_PROMPT },
+                { role: "user", content: userPrompt },
+              ],
+            }),
+          }
+        );
+
+        if (res.ok) {
+          const data = (await res.json()) as {
+            choices?: Array<{ message?: { content?: string } }>;
+          };
+          const text = data.choices?.[0]?.message?.content;
+          if (text) {
+            return { lines: parseIntakeResponse(text), providerUsed: "groq" };
+          }
+        }
+      } catch {
+        // Fall through to next configured provider
+      }
+    }
+
     if (geminiKey) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
-        geminiKey
-      )}`;
-      const res = await fetch(url, {
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
+          geminiKey
+        )}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify({
+            contents: [
+              {
+                role: "user",
+                parts: [
+                  {
+                    text: `${INTAKE_SYSTEM_PROMPT}\n\nUser workload description:\n${userPrompt}`,
+                  },
+                ],
+              },
+            ],
+            generationConfig: {
+              temperature: 0.1,
+              responseMimeType: "application/json",
+            },
+          }),
+        });
+
+        if (res.ok) {
+          const data = (await res.json()) as {
+            candidates?: Array<{
+              content?: { parts?: Array<{ text?: string }> };
+            }>;
+          };
+          const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) {
+            return { lines: parseIntakeResponse(text), providerUsed: "gemini" };
+          }
+        }
+      } catch {
+        // Fall through to next configured provider
+      }
+    }
+
+    if (openrouterKey) {
+      const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${openrouterKey}`,
+        },
         signal: controller.signal,
         body: JSON.stringify({
-          contents: [
-            {
-              role: "user",
-              parts: [
-                {
-                  text: `${INTAKE_SYSTEM_PROMPT}\n\nUser workload description:\n${userPrompt}`,
-                },
-              ],
-            },
+          model: "openai/gpt-4o-mini",
+          temperature: 0.1,
+          response_format: { type: "json_object" },
+          messages: [
+            { role: "system", content: INTAKE_SYSTEM_PROMPT },
+            { role: "user", content: userPrompt },
           ],
-          generationConfig: {
-            temperature: 0.1,
-            responseMimeType: "application/json",
-          },
+        }),
+      });
+
+      if (res.ok) {
+        const data = (await res.json()) as {
+          choices?: Array<{ message?: { content?: string } }>;
+        };
+        const text = data.choices?.[0]?.message?.content;
+        if (text) {
+          return {
+            lines: parseIntakeResponse(text),
+            providerUsed: "openrouter",
+          };
+        }
+      }
+    }
+
+    if (openaiKey) {
+      const res = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${openaiKey}`,
+        },
+        signal: controller.signal,
+        body: JSON.stringify({
+          model: "gpt-4o-mini",
+          temperature: 0.1,
+          response_format: { type: "json_object" },
+          messages: [
+            { role: "system", content: INTAKE_SYSTEM_PROMPT },
+            { role: "user", content: userPrompt },
+          ],
         }),
       });
 
       if (!res.ok) {
-        throw new Error(`Gemini API returned HTTP ${res.status}`);
+        throw new Error(`OpenAI API returned HTTP ${res.status}`);
       }
       const data = (await res.json()) as {
-        candidates?: Array<{
-          content?: { parts?: Array<{ text?: string }> };
-        }>;
+        choices?: Array<{ message?: { content?: string } }>;
       };
-      const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+      const text = data.choices?.[0]?.message?.content;
       if (!text) {
-        throw new Error("Gemini returned an empty response.");
+        throw new Error("OpenAI returned an empty response.");
       }
-      return { lines: parseIntakeResponse(text), providerUsed: "gemini" };
+      return { lines: parseIntakeResponse(text), providerUsed: "openai" };
     }
 
-    const res = await fetch("https://api.openai.com/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${openaiKey}`,
-      },
-      signal: controller.signal,
-      body: JSON.stringify({
-        model: "gpt-4o-mini",
-        temperature: 0.1,
-        response_format: { type: "json_object" },
-        messages: [
-          { role: "system", content: INTAKE_SYSTEM_PROMPT },
-          { role: "user", content: userPrompt },
-        ],
-      }),
-    });
-
-    if (!res.ok) {
-      throw new Error(`OpenAI API returned HTTP ${res.status}`);
-    }
-    const data = (await res.json()) as {
-      choices?: Array<{ message?: { content?: string } }>;
-    };
-    const text = data.choices?.[0]?.message?.content;
-    if (!text) {
-      throw new Error("OpenAI returned an empty response.");
-    }
-    return { lines: parseIntakeResponse(text), providerUsed: "openai" };
+    throw new Error("All configured AI intake providers failed.");
   } finally {
     clearTimeout(timeout);
   }
