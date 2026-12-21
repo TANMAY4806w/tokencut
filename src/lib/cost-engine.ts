@@ -39,16 +39,17 @@ function buildTradeoffNote(
 ): string {
   const tier = candidate.taskQuality[line.taskType];
   const tierLabel = tier === 3 ? "Frontier" : tier === 2 ? "Mid-tier" : "Small";
+  const detail = candidate.notes ? ` ${candidate.notes}` : "";
   if (candidate.id === current.id) {
     return `${tierLabel} quality (your current baseline model).`;
   }
   if (tier === 3) {
-    return `${tierLabel} quality parity for ${line.taskType.replace("_", " ")} at lower token rates.`;
+    return `${tierLabel} quality parity for ${line.taskType.replace("_", " ")} at lower rates.${detail}`;
   }
   if (tier === 2) {
-    return `${tierLabel} quality; slight nuance trade-off on edge cases for major cost reduction.`;
+    return `${tierLabel} quality; minor nuance trade-off on edge cases.${detail}`;
   }
-  return `${tierLabel} model; best for simple/high-volume tasks, not complex reasoning.`;
+  return `${tierLabel} model; best for high-volume extraction/routing.${detail}`;
 }
 
 /**

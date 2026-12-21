@@ -5,7 +5,7 @@
 ```mermaid
 flowchart TD
     U[Visitor Browser] -->|1. Plain English| API_IN[POST /api/intake]
-    API_IN -->|Rate Limit + $5/day Cap| LLM[Gemini Flash / OpenAI Mini]
+    API_IN -->|Rate Limit + $5/day Cap| LLM[Groq / Gemini / OpenRouter / OpenAI]
     LLM -->|JSON + Zod Validation| API_IN
     API_IN -->|Inferred Fields for Review| U
     U -->|2. Manual / Reviewed Lines| ENG[Deterministic Cost Engine]
@@ -18,7 +18,7 @@ flowchart TD
 ```
 
 ## Data Flow (Plain-English Input to Final Report)
-1. **Intake (Optional AI):** User types a plain-English description (max 1,500 chars) and clicks **Extract Workload Fields**. `POST /api/intake` checks IP rate limits (10 req/min) and the hard **$5/day** UTC spend cap, calls Gemini 2.5 Flash (or OpenAI `gpt-4o-mini`) with `temperature: 0.1`, and validates the JSON against `IntakeResponseSchema` (Zod).
+1. **Intake (Optional AI):** User types a plain-English description (max 1,500 chars) and clicks **Extract Workload Fields**. `POST /api/intake` checks IP rate limits (10 req/min) and the hard **$5/day** UTC spend cap, calls the configured LLM provider (Groq Llama 3.3 70B → Gemini 2.5 Flash → OpenRouter → OpenAI) with `temperature: 0.1`, and validates the JSON against `IntakeResponseSchema` (Zod).
 2. **Review & Edit Gate:** Extracted lines are rendered in the form with **AI-inferred** badges on estimated fields. Nothing is calculated until the user reviews/edits and clicks **Calculate My Savings**. If AI fails, times out (8.5s abort), or is disabled, the UI falls back to the manual form with a clear banner.
 3. **Deterministic Cost Engine:** Runs pure TypeScript (`evaluateWorkload` in `src/lib/cost-engine.ts`) sequentially:
    `Model Downgrade -> Prompt Caching (on target model) -> Batch Pricing -> 35% Routing (good_enough only) -> 20% Meterline Committed Discount`.

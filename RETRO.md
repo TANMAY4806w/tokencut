@@ -31,8 +31,8 @@ I explicitly did **not** trust AI tools with three things:
 One concrete time AI got it wrong and I caught it: the generated `OptimizerApp.tsx` initially called `setLines()` synchronously inside `useEffect` to hydrate `localStorage`, which triggered React 19's `react-hooks/set-state-in-effect` ESLint error. I also caught the Satori `display: "flex"` omission during live production testing.
 
 ## 5. Self-rating (1–10)
-- **Discipline (7/10):** I missed two calendar days mid-week due to personal schedule (logged honestly as `0` hours in `BUILD_LOG.md`), but recovered with focused sprints and hit 5 distinct commit days.
-- **Code quality (9/10):** Strict TypeScript, Zod validation at every boundary, clean separation between `cost-engine.ts` and `intake.ts`, and 14 passing unit tests with green CI.
-- **Design sense (8/10):** Catching and replacing the initial dark-mode AI look with a classic light editorial UI and smooth-scroll button states made the product feel genuinely shippable.
-- **Problem-solving (9/10):** Diagnosing the Next.js 16 `cacheComponents` + Satori OG crash and wiring live Neon Postgres, Resend, and multi-provider LLM fallback end-to-end worked cleanly.
-- **Product thinking (8/10):** Keeping AI strictly out of the math, surfacing `AI-inferred` badges before calculation, and staying honest on `<$50/mo` workloads directly builds buyer trust.
+- **Discipline (7/10):** I missed two calendar days mid-week due to personal schedule (logged honestly as `0` hours in `BUILD_LOG.md`), but I recovered with focused sprints, kept commits atomic, and hit 5 distinct commit days across the 6-day window.
+- **Code quality (9/10):** Strict TypeScript, Zod validation at every external boundary, clean separation between deterministic `cost-engine.ts` and `intake.ts`, and 14 passing unit tests with green GitHub Actions CI on every push to `main`.
+- **Design sense (8/10):** Catching and replacing the initial dark-mode AI look with a classic light editorial UI, `tabular-nums` alignment, `motion/react` transitions, and smooth-scroll button states made the product feel genuinely shippable.
+- **Problem-solving (9/10):** Diagnosing the Next.js 16 `cacheComponents` and Satori `display: "flex"` OG image crash and wiring live Neon Postgres, Resend transactional email, and multi-provider LLM fallback end-to-end worked cleanly under time pressure.
+- **Product thinking (8/10):** Keeping AI strictly out of the math, surfacing `AI-inferred` badges before calculation, and staying honest on `<$50/mo` workloads directly builds buyer trust for Meterline's lead-generation funnel.

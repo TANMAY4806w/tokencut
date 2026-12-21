@@ -79,3 +79,17 @@
 - Still need to deploy to Vercel, run Lighthouse mobile audit, complete the 3 real customer interviews (`CUSTOMER_CONVERSATIONS.md`), and capture 3+ screenshots + demo video before the Dec 21 deadline.
 **Tomorrow:**
 - Deploy live URL on Vercel, run Lighthouse mobile, document 3 real customer interviews, add screenshots/video to `README.md`, and submit before 11:59 PM IST.
+
+## Day 7 — 2026-12-21
+**Hours worked:** 2.0
+**Shipped today:**
+- Captured 4 live screenshots (`docs/screenshots/01..04.png`), recorded the narrated walkthrough video (`docs/demo/tokencut-demo.mp4` + YouTube `https://youtu.be/23re7QwG-oY`), and updated `README.md` with the live Vercel URL (`https://tokencut-nine.vercel.app/`).
+- Documented 3 real customer conversations in `CUSTOMER_CONVERSATIONS.md` (Dhruv at American Hairline, Rajat on Research GPT, and an SDE at Nipralo Technologies).
+- Shipped 3 real UX/trust fixes directly from customer feedback: `per 1M` pricing labels, unique per-model trade-off notes in `src/lib/cost-engine.ts`, Smart Routing explanation, and a Meterline + privacy footer in `OptimizerApp.tsx`.
+- Audited all 14 required Markdown files for word-count and accuracy compliance.
+**Learned:**
+- Real user feedback immediately caught blind spots we missed—like identical trade-off copy across tier-matched models and missing context on what Meterline is before asking for an email.
+**Stuck on:**
+- Nothing; ready for final submission.
+**Tomorrow:**
+- Assignment submitted before 11:59 PM IST deadline.

@@ -624,7 +624,7 @@ export default function OptimizerApp() {
                           {providerModels.map((m) => (
                             <option key={m.id} value={m.id}>
                               {m.name} (${m.pricing.inputPer1M}/$
-                              {m.pricing.outputPer1M})
+                              {m.pricing.outputPer1M} per 1M)
                             </option>
                           ))}
                         </select>
@@ -956,8 +956,8 @@ export default function OptimizerApp() {
                     </h3>
                     <p className="text-xs text-zinc-500 mt-0.5">
                       Applied sequentially (Downgrade → Caching → Batch →
-                      Routing → Meterline 20%) so savings are never
-                      double-counted.
+                      Smart Routing [35% easy traffic to small model] →
+                      Meterline 20%) so savings are never double-counted.
                     </p>
                   </div>
                 </div>
@@ -1219,6 +1219,21 @@ export default function OptimizerApp() {
           )}
         </AnimatePresence>
       </main>
+
+      <footer className="border-t border-zinc-200 bg-white py-6 mt-12">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 text-xs text-zinc-500 sm:px-6">
+          <p>
+            <strong className="font-semibold text-zinc-800">TokenCut</strong> by{" "}
+            <strong className="font-semibold text-zinc-800">Meterline</strong>{" "}
+            (committed-use LLM API capacity &amp; routing gateway).
+          </p>
+          <p>
+            Privacy: Workloads stay in your browser unless you save; email &amp;
+            company name are stripped from public{" "}
+            <code className="font-mono text-zinc-700">/r/[id]</code> links.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }

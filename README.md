@@ -3,8 +3,15 @@
 Free LLM Cost Optimizer that turns a plain-English or manual workload description into an actionable monthly and annual savings breakdown across 6 model providers. Built as a zero-login workload audit and lead-generation asset for engineering teams and founders.
 
 - **GitHub Repo:** https://github.com/TANMAY4806w/tokencut
-- **Live Deployed URL:** *(Pending Vercel deployment on Day 6)*
-- **Demo Video:** *(Pending recording on Day 6)*
+- **Live Deployed URL:** https://tokencut-nine.vercel.app/
+- **Demo Video:** [Watch on YouTube](https://youtu.be/23re7QwG-oY) ([MP4 in repo](docs/demo/tokencut-demo.mp4))
+
+## Screenshots
+
+![Plain-English AI Intake & Hero](docs/screenshots/01-intake.png)
+![Headline Savings & Meterline Call Banner](docs/screenshots/02-results-headline.png)
+![Optimization Lever Breakdown Chart](docs/screenshots/03-lever-chart.png)
+![Per-Line Breakdown & Top 3 Model Options](docs/screenshots/04-top3-options.png)
 
 ## Quick Start
 
@@ -18,7 +25,10 @@ npm run dev
 Create `.env.local` (never commit secrets):
 ```env
 # Optional: enables Plain-English AI Intake (falls back cleanly to manual form if omitted)
+GROQ_API_KEY=
 GEMINI_API_KEY=
+OPENROUTER_API_KEY=
+OPENAI_API_KEY=
 
 # Optional: Neon Postgres connection string (falls back to local .data/reports.json in dev)
 DATABASE_URL=
