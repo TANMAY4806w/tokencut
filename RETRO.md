@@ -28,7 +28,7 @@ I explicitly did **not** trust AI tools with three things:
 2. **Financial lever math:** I designed the strict sequential lever order (`Downgrade -> Caching -> Batch -> Routing -> Meterline 20%`) and wrote the non-double-counting invariant test myself.
 3. **Customer interviews:** All conversations in `CUSTOMER_CONVERSATIONS.md` are real.
 
-One concrete time AI got it wrong and I caught it: the generated `OptimizerApp.tsx` initially called `setLines()` synchronously inside `useEffect` to hydrate `localStorage`, which triggered React 19's `react-hooks/set-state-in-effect` ESLint error. I also caught the Satori `display: "flex"` omission during live production testing.
+One concrete time AI got it wrong and I caught it: the generated `OptimizerApp.tsx` initially called `setLines()` synchronously inside `useEffect` to hydrate `localStorage`, which triggered React 19's `react-hooks/set-state-in-effect` ESLint error. I fixed it with a deferred `window.setTimeout` callback, and also caught the Satori `display: "flex"` omission during live production testing.
 
 ## 5. Self-rating (1–10)
 - **Discipline (7/10):** I missed two calendar days mid-week due to personal schedule (logged honestly as `0` hours in `BUILD_LOG.md`), but I recovered with focused sprints, kept commits atomic, and hit 5 distinct commit days across the 6-day window.
