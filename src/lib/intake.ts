@@ -94,7 +94,14 @@ function resolveCatalogModel(
   }
 
   const providerModels = getModelsByProvider(provider);
-  const fallback = providerModels[0] ?? MODEL_CATALOG[0];
+  const smallHint = /mini|nano|haiku|flash|small|lite|8b|20b/i.test(lower);
+  const midHint = /sonnet|mid|hydrogen|120b|large-3/i.test(lower);
+  const matchedTier = smallHint
+    ? providerModels.find((m) => m.tier === "small")
+    : midHint
+      ? providerModels.find((m) => m.tier === "mid")
+      : undefined;
+  const fallback = matchedTier ?? providerModels[0] ?? MODEL_CATALOG[0];
   return { modelId: fallback.id, wasNormalized: true };
 }
 

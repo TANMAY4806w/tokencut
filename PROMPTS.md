@@ -24,7 +24,22 @@ Convert the user's plain-English description of their LLM usage into a JSON obje
     }
   ]
 }
-...
+
+Available catalog modelIds:
+- openai: gpt-6-astra (flagship), gpt-6.1-sol (mid), gpt-6-luna (small)
+- anthropic: claude-opus-5.5 (flagship), claude-sonnet-5.5 (mid), claude-haiku-5.5 (small)
+- google: gemini-4-carbon (flagship), gemini-4-hydrogen (mid), gemini-3.8-flash (small)
+- mistral: mistral-large-4 (flagship), mistral-large-3 (mid), mistral-small-4 (small)
+- deepseek: deepseek-v4-pro (flagship), deepseek-flash (mid), deepseek-flash-offpeak (small)
+- groq: qwen-3.8-27b-groq (flagship), gpt-oss-120b-groq (mid), gpt-oss-20b-groq (small)
+
+Rules:
+1. Return ONLY valid JSON (no markdown fences, no commentary).
+2. If the user says "GPT-4-class" or "flagship OpenAI", map to "gpt-6-astra". If they say "Claude Sonnet", map to "claude-sonnet-5.5".
+3. If token counts are omitted, estimate sensible defaults (e.g., chat: 1200 input / 350 output; classification: 500 input / 50 output; summarisation: 2500 input / 300 output) and include "avgInputTokens", "avgOutputTokens" in "inferredFields".
+4. If qualityRequirement is omitted, default to "good_enough" and include "qualityRequirement" in "inferredFields".
+5. If "nightly", "batch", or "async" is mentioned, set batchableShare to 1.0 (or 0.8) and note if inferred.
+6. If "long system prompt" or "shared context" is mentioned, set repeatedPrefixShare to 0.65 and include "repeatedPrefixShare" in "inferredFields".
 ```
 
 ## Output Schema (`IntakeResponseSchema`)

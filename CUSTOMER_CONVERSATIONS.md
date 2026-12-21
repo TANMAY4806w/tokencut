@@ -23,11 +23,12 @@
 - **Most Surprising Thing:** Even on heavy-reading workflows, solo developers on Flash-tier models skip context caching entirely because `$20/month` feels small enough not to optimize manually.
 - **What It Changed in TokenCut:** Reinforced why TokenCut's honest `<$50/mo` ("Already Lean") tier is critical—forcing fake savings on a `$20/mo` Flash user would immediately destroy credibility.
 
-## 3. SDE at Nipralo Technologies (HR System)
+## 3. Vaishnavi (SDE — Nipralo Technologies, HR System)
 - **Role & Company Stage:** Software Development Engineer (SDE) at Nipralo Technologies, building an AI-powered HR platform.
 - **Approximate Monthly LLM Spend:** Routed via OpenRouter (Claude and other models) plus Whisper for speech-to-text; does not track exact per-model spend separately.
-- **Notes & Direct Takeaways:**
+- **Direct Quotes:**
   1. *"We use LLMs in our HR system for resume screening, interview question generation and suggestions, audio-to-text transcription, and audio summarization."*
-  2. *"We route models through OpenRouter—including Claude—and use Whisper for transcription, without tracking individual model costs closely."*
+  2. *"We route models through OpenRouter—including Claude and other models—and use Whisper for transcription."*
+  3. *"I don't track exact per-model costs separately since everything runs through OpenRouter."*
 - **Most Surprising Thing:** A single B2B HR product runs four distinct AI pipelines (screening, Q-generation, transcription, and audio summarization) under one unified OpenRouter bill without per-workflow cost visibility.
 - **What It Changed in TokenCut:** Validated TokenCut's **multi-line workload architecture** (allowing one audit to separate resume screening from summarization/Q-gen) and flagged OpenRouter + speech-to-text (Whisper) as a high-value roadmap addition.

@@ -21,7 +21,7 @@ export async function sendReportEmail(params: {
   }
 
   const resend = new Resend(apiKey);
-  await resend.emails.send({
+  const { error } = await resend.emails.send({
     from,
     to: params.to,
     subject: `Your TokenCut LLM Cost Audit: Save ${monthlyFormatted}/mo (${annualFormatted}/yr)`,
@@ -43,6 +43,11 @@ export async function sendReportEmail(params: {
       </div>
     `,
   });
+
+  if (error) {
+    console.error("[TokenCut Email Error]", error);
+    return { sent: false, provider: "resend" };
+  }
 
   return { sent: true, provider: "resend" };
 }

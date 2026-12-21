@@ -122,7 +122,7 @@ export default async function OpenGraphImage({
             Model Downgrade • Prompt Caching • Batch API • Routing • Meterline
           </span>
           <span style={{ color: "#09090B", fontWeight: 700 }}>
-            tokencut.app
+            tokencut-nine.vercel.app
           </span>
         </div>
       </div>

@@ -64,7 +64,7 @@ export async function POST(req: Request) {
   const origin =
     req.headers.get("origin") ??
     process.env.NEXT_PUBLIC_APP_URL ??
-    "https://tokencut.vercel.app";
+    "https://tokencut-nine.vercel.app";
   const publicUrl = `${origin}/r/${saved.id}`;
 
   let emailStatus: { sent: boolean; provider: string } = {
